@@ -1,27 +1,37 @@
+/* Copyright (C) 2026 CharOfString <root@charofstring.cc>
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program. If
+ * not, see <https://www.gnu.org/licenses/>.
+ */
+
 package top.gxde.a2dp.sink;
 
-// TIP 要<b>运行</b>代码，请按 <shortcut actionId="Run"/> 或
-// 点击装订区域中的 <icon src="AllIcons.Actions.Execute"/> 图标。
-/** Program entry point. */
+import top.gxde.a2dp.sink.definitions.ExitCode;
+import top.gxde.a2dp.sink.definitions.UsagePrompt;
+
+/**
+ * The main entry of the A2DP sink.
+ */
 public class Main {
-  /** Creates a new entry point. */
-  public Main() {}
 
   /**
-   * Prints a greeting and counts from 1 to 5.
+   * The main of the A2DP sink.
    *
-   * @param args command-line arguments (unused)
+   * @param args The argument.
    */
   public static void main(String[] args) {
-    // TIP 当文本光标位于高亮显示的文本处时按 <shortcut actionId="ShowIntentionActions"/>
-    // 查看 IntelliJ IDEA 建议如何修正。
-    System.out.printf("Hello and welcome!");
-
-    for (int i = 1; i <= 5; i++) {
-      // TIP 按 <shortcut actionId="Debug"/> 开始调试代码。我们已经设置了一个
-      // <icon src="AllIcons.Debugger.Db_set_breakpoint"/> 断点
-      // 但您始终可以通过按 <shortcut actionId="ToggleLineBreakpoint"/> 添加更多断点。
-      System.out.println("i = " + i);
+    if (args.length == 0) {
+      // Print usage out if no argument is specified.
+      System.out.println(UsagePrompt.PROGRAM_USAGE);
+      System.exit(ExitCode.EXIT_OK);
     }
   }
 }
