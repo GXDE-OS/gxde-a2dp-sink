@@ -48,4 +48,10 @@ public class UsagePrompt {
                pactl get-default-sink
         3. When you passed '--no-wireplumber', you need to ensure BlueZ roles yourself.
       """;
+
+  /** Prints out the error message when a feature is not yet implemented. */
+  public static final String ERR_NOT_IMPLED = "Sorry, this feature is not implemented yet.";
+
+  /** Prints out the error message when a command can not be recognized. */
+  public static final String ERR_COMMAND_NOT_RECOGNIZED = "Invalid command.";
 }

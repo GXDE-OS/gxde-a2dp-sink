@@ -20,4 +20,10 @@ package top.gxde.a2dp.sink.definitions;
 public class ExitCode {
   /** The exit code for normal exiting. */
   public static final int EXIT_OK = 0;
+
+  /** The exit code for service unavailable. */
+  public static final int EXIT_SERVICE_UNAVAILABLE = 69;
+
+  /** The exit code for CLI usage error. */
+  public static final int EXIT_CODE_USAGE = 64;
 }

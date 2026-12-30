@@ -21,6 +21,13 @@ import top.gxde.a2dp.sink.definitions.UsagePrompt;
  * The main entry of the A2DP sink.
  */
 public class Main {
+  /**
+   * Prints out the help screen, then exit the program.
+   */
+  private static void printHelpAndExit() {
+    System.out.println(UsagePrompt.PROGRAM_USAGE);
+    System.exit(ExitCode.EXIT_OK);
+  }
 
   /**
    * The main of the A2DP sink.
@@ -30,8 +37,50 @@ public class Main {
   public static void main(String[] args) {
     if (args.length == 0) {
       // Print usage out if no argument is specified.
-      System.out.println(UsagePrompt.PROGRAM_USAGE);
-      System.exit(ExitCode.EXIT_OK);
+      printHelpAndExit();
+    }
+
+    String mainCommand = args[0].toLowerCase();
+    switch (mainCommand) {
+      case "run" -> {
+        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
+        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+      }
+
+      case "switch" -> {
+        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
+        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+      }
+
+      case "status" -> {
+        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
+        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+      }
+
+      case "stop" -> {
+        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
+        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+      }
+
+      case "devices" -> {
+        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
+        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+      }
+
+      case "check" -> {
+        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
+        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+      }
+
+      case "help" -> {
+        printHelpAndExit();
+      }
+
+      default -> {
+        System.err.println(UsagePrompt.ERR_COMMAND_NOT_RECOGNIZED);
+        System.err.println(UsagePrompt.PROGRAM_USAGE);
+        System.exit(ExitCode.EXIT_CODE_USAGE);
+      }
     }
   }
 }
