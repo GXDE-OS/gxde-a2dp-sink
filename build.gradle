@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'checkstyle'
+}
+
+group = 'top.gxde.a2dp.sink'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+checkstyle {
+    toolVersion = '14.5.0'
+    config = resources.text.fromArchiveEntry(
+            configurations.checkstyle.filter { it.name.startsWith('checkstyle-') },
+            'google_checks.xml')
+    maxWarnings = 0
+    maxErrors = 0
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.addBooleanOption('Xdoclint:all', true)
+    options.addBooleanOption('Werror', true)
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('javadoc')
+}

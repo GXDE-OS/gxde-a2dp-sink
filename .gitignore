@@ -122,6 +122,7 @@ dkms.conf
 .idea/**/usage.statistics.xml
 .idea/**/dictionaries
 .idea/**/shelf
+.idea/*
 
 # AWS User-specific
 .idea/**/aws.xml
@@ -141,6 +142,7 @@ dkms.conf
 # Gradle
 .idea/**/gradle.xml
 .idea/**/libraries
+.gradle/*
 
 # Gradle and Maven with auto-import
 # When using Gradle or Maven with auto-import, you should exclude module files,
@@ -166,6 +168,7 @@ cmake-build-*/
 
 # IntelliJ
 out/
+build/*
 
 # mpeltonen/sbt-idea plugin
 .idea_modules/
