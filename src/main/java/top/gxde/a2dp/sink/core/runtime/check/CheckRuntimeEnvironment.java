@@ -12,7 +12,7 @@
  * not, see <https://www.gnu.org/licenses/>.
  */
 
-package top.gxde.a2dp.sink.cli.runtime.check;
+package top.gxde.a2dp.sink.core.runtime.check;
 
 import java.util.ArrayList;
 import java.util.List;

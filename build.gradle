@@ -11,6 +11,8 @@ repositories {
 }
 
 dependencies {
+    implementation 'com.github.hypfvieh:bluez-dbus:0.3.3'
+    implementation 'com.github.hypfvieh:dbus-java-transport-native-unixsocket:5.2.0'
     testImplementation platform('org.junit:junit-bom:6.0.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

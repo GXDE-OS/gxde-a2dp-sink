@@ -14,8 +14,8 @@
 
 package top.gxde.a2dp.sink;
 
-import top.gxde.a2dp.sink.cli.runtime.check.CheckRuntimeEnvironment;
-import top.gxde.a2dp.sink.core.SinkPaths;
+import top.gxde.a2dp.sink.cli.ExecGetBluetoothName;
+import top.gxde.a2dp.sink.cli.ExecRuntimeCheck;
 import top.gxde.a2dp.sink.definitions.ExitCode;
 import top.gxde.a2dp.sink.definitions.UsagePrompt;
 
@@ -74,9 +74,13 @@ public class Main {
         System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
       }
 
+      case "hostname" -> {
+        ExecGetBluetoothName.execReport();
+        System.exit(ExitCode.EXIT_OK);
+      }
+
       case "check" -> {
-        System.out.println(CheckRuntimeEnvironment.report(CheckRuntimeEnvironment.execCheck(
-            SinkPaths.defaults())));
+        ExecRuntimeCheck.execCheck();
         System.exit(ExitCode.EXIT_OK);
       }
 
