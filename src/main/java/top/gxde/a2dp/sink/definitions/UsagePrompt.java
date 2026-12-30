@@ -54,4 +54,9 @@ public class UsagePrompt {
 
   /** Prints out the error message when a command can not be recognized. */
   public static final String ERR_COMMAND_NOT_RECOGNIZED = "Invalid command.";
+
+  /**
+   * The default constructor of the class.
+   */
+  public UsagePrompt() {}
 }

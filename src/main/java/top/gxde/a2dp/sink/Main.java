@@ -14,6 +14,8 @@
 
 package top.gxde.a2dp.sink;
 
+import top.gxde.a2dp.sink.cli.runtime.check.CheckRuntimeEnvironment;
+import top.gxde.a2dp.sink.core.SinkPaths;
 import top.gxde.a2dp.sink.definitions.ExitCode;
 import top.gxde.a2dp.sink.definitions.UsagePrompt;
 
@@ -21,6 +23,11 @@ import top.gxde.a2dp.sink.definitions.UsagePrompt;
  * The main entry of the A2DP sink.
  */
 public class Main {
+  /**
+   * The default constructor of the class.
+   */
+  public Main() {}
+
   /**
    * Prints out the help screen, then exit the program.
    */
@@ -68,8 +75,9 @@ public class Main {
       }
 
       case "check" -> {
-        System.out.println(UsagePrompt.ERR_NOT_IMPLED);
-        System.exit(ExitCode.EXIT_SERVICE_UNAVAILABLE);
+        System.out.println(CheckRuntimeEnvironment.report(CheckRuntimeEnvironment.execCheck(
+            SinkPaths.defaults())));
+        System.exit(ExitCode.EXIT_OK);
       }
 
       case "help" -> {

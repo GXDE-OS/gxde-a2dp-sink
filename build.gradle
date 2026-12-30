@@ -40,3 +40,10 @@ tasks.withType(Javadoc).configureEach {
 tasks.named('check') {
     dependsOn tasks.named('javadoc')
 }
+
+tasks.register('appRun', JavaExec) {
+    group = 'application'
+    description = 'Runs the A2DP sink CLI. Pass arguments with --args="...".'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'top.gxde.a2dp.sink.Main'
+}

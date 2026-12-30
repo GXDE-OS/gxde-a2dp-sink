@@ -12,10 +12,12 @@
  * not, see <https://www.gnu.org/licenses/>.
  */
 
-package top.gxde.a2dp.sink.cli;
+package top.gxde.a2dp.sink.cli.runtime.check;
 
 /**
- * This class checks the runtime environment of the program.
+ * The record that holds individual check item.
+ *
+ * @param level The item log level.
+ * @param text  The item descriptive text.
  */
-public class CheckRuntimeEnvironment {
-}
+public record CheckItem(CheckerLogLevel level, String text) {}

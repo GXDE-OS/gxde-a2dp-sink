@@ -26,4 +26,9 @@ public class ExitCode {
 
   /** The exit code for CLI usage error. */
   public static final int EXIT_CODE_USAGE = 64;
+
+  /**
+   * The default constructor of the class.
+   */
+  public ExitCode() {}
 }
